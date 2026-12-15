@@ -1,0 +1,70 @@
+erDiagram
+    customers ||--|| services : "has"
+    customers ||--|| billing : "is billed by"
+    customers ||--o{ predictions : "is scored in"
+    model_runs ||--o{ predictions : "produces"
+
+    customers {
+        varchar customer_id PK
+        varchar gender
+        boolean senior_citizen
+        boolean partner
+        boolean dependents
+        smallint tenure_months
+        boolean churned "label, NULL for new"
+        timestamptz created_at
+    }
+    services {
+        varchar customer_id PK,FK
+        boolean phone_service
+        varchar multiple_lines
+        varchar internet_service
+        varchar online_security
+        varchar online_backup
+        varchar device_protection
+        varchar tech_support
+        varchar streaming_tv
+        varchar streaming_movies
+    }
+    billing {
+        varchar customer_id PK,FK
+        varchar contract_type
+        boolean paperless_billing
+        varchar payment_method
+        numeric monthly_charges
+        numeric total_charges
+    }
+    customers_doc {
+        varchar customer_id PK "mirror of customers (no FK)"
+        jsonb doc "GIN index"
+    }
+    model_runs {
+        serial run_id PK
+        varchar algorithm
+        jsonb params
+        numeric accuracy
+        numeric precision_score
+        numeric recall
+        numeric f1_score
+        numeric roc_auc
+        jsonb confusion
+        boolean is_active "partial unique index"
+        text model_path
+    }
+    predictions {
+        bigserial prediction_id PK
+        int run_id FK
+        varchar customer_id FK
+        numeric churn_probability
+        boolean predicted_churn
+        varchar risk_level
+        varchar data_split
+        timestamptz predicted_at
+    }
+    benchmark_results {
+        serial bench_id PK
+        varchar storage_model
+        numeric median_ms
+        numeric p95_ms
+        bigint storage_bytes
+    }

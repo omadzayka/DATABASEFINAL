@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 840" width="1400" height="840" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475467"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="gr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e8449"/></marker>
+    <style>
+      .t  { font-size: 14px; fill: #1d2330; font-weight: 600; text-anchor: middle; }
+      .s  { font-size: 12px; fill: #475467; text-anchor: middle; }
+      .cl { font-size: 13px; fill: #1d2330; font-weight: 600; text-anchor: middle; }
+      .el { font-size: 11.5px; fill: #344054; text-anchor: middle; }
+      .eb { font-size: 11.5px; fill: #2563eb; text-anchor: middle; font-weight: 600; }
+      .eg { font-size: 11.5px; fill: #1e8449; text-anchor: middle; font-weight: 600; }
+      .node { fill: #fff; stroke: #667085; stroke-width: 1.2; }
+      .grey { stroke: #475467; stroke-width: 1.4; fill: none; marker-end: url(#g); }
+      .blue { stroke: #2563eb; stroke-width: 2.2; fill: none; marker-end: url(#b); }
+      .green{ stroke: #1e8449; stroke-width: 2.2; fill: none; marker-end: url(#gr); }
+      .dot  { stroke: #475467; stroke-width: 1.4; fill: none; stroke-dasharray: 3 4; marker-end: url(#g); }
+    </style>
+  </defs>
+
+  <rect width="1400" height="840" fill="#fff"/>
+  <text x="700" y="38" class="t" style="font-size:20px">Customer churn prediction — PostgreSQL ⇄ machine-learning architecture</text>
+
+  <!-- containers -->
+  <rect x="285" y="62" width="1105" height="718" rx="12" fill="none" stroke="#98a2b3" stroke-dasharray="6 5"/>
+  <text x="837" y="80" class="s" style="font-size:12.5px">Docker Compose — single machine, one bridge network (app ⇄ db over TCP 5432)</text>
+
+  <rect x="305" y="95" width="450" height="665" rx="12" fill="#fff7e6" stroke="#d68910" stroke-width="1.5"/>
+  <text x="530" y="118" class="cl">app container · Python 3.13 · scikit-learn · FastAPI</text>
+
+  <rect x="900" y="95" width="470" height="665" rx="12" fill="#e8f0fe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="1135" y="118" class="cl">db container · PostgreSQL 16 · port 5432</text>
+
+  <!-- external -->
+  <path d="M30,133 h205 l15,15 v45 h-220 z" fill="#f2f4f7" stroke="#667085"/>
+  <text x="140" y="157" class="t" style="font-size:13px">Kaggle dataset</text>
+  <text x="140" y="176" class="s">Telco-Customer-Churn.csv (7,043)</text>
+
+  <rect x="30" y="640" width="220" height="56" rx="10" fill="#f2f4f7" stroke="#667085"/>
+  <text x="140" y="664" class="t" style="font-size:13px">User / browser</text>
+  <text x="140" y="683" class="s">dashboard · curl · Swagger UI</text>
+
+  <!-- app nodes -->
+  <rect x="335" y="135" width="390" height="56" rx="10" class="node"/>
+  <text x="530" y="159" class="t">load_data.py</text>
+  <text x="530" y="178" class="s">one-time CSV import in a single transaction</text>
+
+  <rect x="335" y="220" width="390" height="56" rx="10" class="node"/>
+  <text x="530" y="244" class="t">benchmark.py</text>
+  <text x="530" y="263" class="s">relational JOIN vs JSONB retrieval timing</text>
+
+  <rect x="335" y="305" width="390" height="92" rx="10" class="node"/>
+  <text x="530" y="329" class="t">train.py</text>
+  <text x="530" y="348" class="s">clean · one-hot encode · z-score normalize</text>
+  <text x="530" y="366" class="s">Logistic Regression · Random Forest · kNN</text>
+  <text x="530" y="384" class="s">accuracy · precision · recall · F1 · ROC AUC</text>
+
+  <path d="M400,432 a130,8 0 0 1 260,0 v36 a130,8 0 0 1 -260,0 z" fill="#fdebd0" stroke="#667085"/>
+  <path d="M400,432 a130,8 0 0 0 260,0" fill="none" stroke="#667085"/>
+  <text x="530" y="456" class="t" style="font-size:13px">models/ volume</text>
+  <text x="530" y="472" class="s">*.joblib fitted pipelines</text>
+
+  <rect x="335" y="510" width="390" height="56" rx="10" class="node"/>
+  <text x="530" y="534" class="t">scoring.py</text>
+  <text x="530" y="553" class="s">predict_proba → risk level (high ≥ 0.7, medium ≥ 0.4)</text>
+
+  <rect x="335" y="640" width="390" height="56" rx="10" class="node"/>
+  <text x="530" y="664" class="t">api.py — FastAPI :8000</text>
+  <text x="530" y="683" class="s">REST endpoints + HTML dashboard</text>
+
+  <!-- db nodes -->
+  <path d="M935,141 a200,8 0 0 1 400,0 v44 a200,8 0 0 1 -400,0 z" fill="#fff" stroke="#667085"/>
+  <path d="M935,141 a200,8 0 0 0 400,0" fill="none" stroke="#667085"/>
+  <text x="1135" y="166" class="t">customers · services · billing</text>
+  <text x="1135" y="184" class="s">normalized source tables (3NF, 1:1 on customer_id)</text>
+
+  <path d="M935,226 a200,8 0 0 1 400,0 v44 a200,8 0 0 1 -400,0 z" fill="#fff" stroke="#667085"/>
+  <path d="M935,226 a200,8 0 0 0 400,0" fill="none" stroke="#667085"/>
+  <text x="1135" y="251" class="t">customers_doc</text>
+  <text x="1135" y="269" class="s">same data as JSONB documents (GIN index)</text>
+
+  <rect x="935" y="323" width="400" height="56" rx="4" class="node" stroke-dasharray="5 3"/>
+  <text x="1135" y="347" class="t">v_customer_features (view)</text>
+  <text x="1135" y="366" class="s">JOIN of customers · services · billing = model input</text>
+
+  <path d="M935,503 a200,9 0 0 1 400,0 v70 a200,9 0 0 1 -400,0 z" fill="#dcfce7" stroke="#1e8449"/>
+  <path d="M935,503 a200,9 0 0 0 400,0" fill="none" stroke="#1e8449"/>
+  <text x="1135" y="530" class="t">model_runs · predictions · benchmark_results</text>
+  <text x="1135" y="549" class="s">model output written back by the application</text>
+  <text x="1135" y="567" class="s">read through view v_active_predictions</text>
+
+  <!-- edges: import -->
+  <path d="M250,163 H333" class="grey"/>
+  <text x="292" y="155" class="el">read</text>
+  <path d="M725,163 H933" class="grey"/>
+  <text x="829" y="155" class="el">INSERT rows</text>
+  <path d="M725,182 L933,230" class="grey"/>
+  <text x="815" y="214" class="el" transform="rotate(13 815 214)">INSERT jsonb</text>
+
+  <!-- benchmark -->
+  <path d="M725,256 H933" class="dot"/>
+  <text x="829" y="271" class="el">timed SELECT (JSONB)</text>
+  <path d="M725,270 L933,333" class="dot"/>
+  <text x="845" y="318" class="el" transform="rotate(17 845 318)">timed SELECT (JOIN)</text>
+
+  <!-- ① read features -->
+  <path d="M935,362 H727" class="blue"/>
+  <text x="829" y="380" class="eb">① SQL SELECT features</text>
+
+  <!-- ② / ③ write back -->
+  <path d="M725,392 L933,520" class="green"/>
+  <text x="815" y="438" class="eg" transform="rotate(31.6 815 438)">② INSERT metrics → model_runs</text>
+  <path d="M725,540 H933" class="green"/>
+  <text x="829" y="532" class="eg">③ UPSERT → predictions</text>
+
+  <!-- internal -->
+  <path d="M530,397 V423" class="grey"/>
+  <text x="542" y="415" class="el" style="text-anchor:start">joblib.dump</text>
+  <path d="M530,476 V508" class="grey"/>
+  <text x="542" y="497" class="el" style="text-anchor:start">load active model</text>
+  <path d="M430,640 V568" class="grey"/>
+  <text x="442" y="608" class="el" style="text-anchor:start">score a new customer on demand</text>
+
+  <!-- API -->
+  <path d="M252,668 H333" class="grey" style="marker-start:url(#g)"/>
+  <text x="292" y="660" class="el">HTTP</text>
+  <path d="M935,575 L727,660" class="blue" style="stroke-width:1.6"/>
+  <text x="840" y="628" class="eb" transform="rotate(-22 840 628)">SELECT results (dashboard)</text>
+  <path d="M725,686 H860 V742 H1355 V165 H1337" class="grey"/>
+  <text x="1105" y="735" class="el">INSERT new customer (customers · services · billing · customers_doc)</text>
+
+  <!-- legend -->
+  <g transform="translate(305,800)">
+    <path d="M0,0 H40" class="blue"/><text x="50" y="4" class="el" style="text-anchor:start">read from DB</text>
+    <path d="M160,0 H200" class="green"/><text x="210" y="4" class="el" style="text-anchor:start">model output written back to DB</text>
+    <path d="M430,0 H470" class="grey"/><text x="480" y="4" class="el" style="text-anchor:start">data / control flow</text>
+    <path d="M610,0 H650" class="dot"/><text x="660" y="4" class="el" style="text-anchor:start">benchmark queries</text>
+  </g>
+</svg>
